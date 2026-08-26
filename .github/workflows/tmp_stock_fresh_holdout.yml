@@ -1,0 +1,38 @@
+name: tmp-stock-fresh-holdout-20260826
+on:
+  push:
+    branches: [stock-fresh-holdout-20260826]
+    paths:
+      - 'tmp_stock_holdout/**'
+      - '.github/workflows/tmp_stock_fresh_holdout.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: stock-fresh-holdout-20260826
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pandas numpy requests
+      - run: python tmp_stock_holdout/frozen_h7_confirm.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: frozen-h7-fresh-holdout
+          path: tmp_stock_holdout/output/*
+          retention-days: 14
+      - name: Commit fresh holdout result
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add tmp_stock_holdout/output/
+          git commit -m 'Record frozen H7 fresh holdout result' || exit 0
+          git push origin HEAD:stock-fresh-holdout-20260826
