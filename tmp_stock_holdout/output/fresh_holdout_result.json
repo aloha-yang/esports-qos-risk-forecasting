@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "audit_version": "FROZEN_H7_FRESH_HOLDOUT_20260826",
+  "status": "completed_rejected",
+  "formal_retained": false,
+  "probability_display_allowed": false,
+  "frozen_rule": {
+    "name": "HV_MA20_BOTTOM20__AVG_VALUE20_HIGH__TOP1__H7",
+    "ma20_bottom20_threshold": -0.0530062248760699,
+    "high_vol_median_atr_threshold": 0.035289016939021686,
+    "rank": "avg_value20 descending",
+    "topN": 1,
+    "entry": "09:35 Open",
+    "holding_days_global": 7,
+    "exit": "09:35 Open on +7 global trading day",
+    "round_trip_cost": 0.00585,
+    "parameter_changes_on_fresh_data": false
+  },
+  "data": {
+    "source": "Yahoo Finance chart API anonymous 5m range=60d + 1d range=1y for prior-day rolling indicators",
+    "benchmark_symbol": "0050.TW",
+    "fresh_5m_calendar_start": "2026-06-03",
+    "fresh_5m_calendar_end": "2026-08-26",
+    "source_codes_attempted": 997,
+    "feature_rows": 15448,
+    "feature_codes": 562,
+    "feature_dates": 55,
+    "high_vol_dates": 54,
+    "eligible_top1_dates_before_horizon": 54,
+    "evaluable_events_after_h7": 49,
+    "download_status_counts": {
+      "ok": 988,
+      "no_symbol": 8,
+      "no_5m": 1
+    }
+  },
+  "fresh_holdout_metrics": {
+    "events": 49,
+    "net_ev": -0.017664914444404555,
+    "PF": 0.664173007584135,
+    "win_rate": 0.3673469387755102,
+    "bootstrap90": [
+      -0.04454568153745132,
+      0.009286752124660166
+    ],
+    "bootstrap95": [
+      -0.04976848235331374,
+      0.014996502460152123
+    ]
+  },
+  "quarters": [
+    {
+      "quarter": "2026Q2",
+      "events": 17,
+      "net_ev": 0.020104089535175874
+    },
+    {
+      "quarter": "2026Q3",
+      "events": 32,
+      "net_ev": -0.03772969780855666
+    }
+  ],
+  "months": [
+    {
+      "month": "2026-06",
+      "events": 17,
+      "net_ev": 0.020104089535175874
+    },
+    {
+      "month": "2026-07",
+      "events": 21,
+      "net_ev": -0.07358269546526239
+    },
+    {
+      "month": "2026-08",
+      "events": 11,
+      "net_ev": 0.030716934081517933
+    }
+  ],
+  "independent_clusters": {
+    "count": 1,
+    "bootstrap90_cluster_ev": [
+      null,
+      null
+    ],
+    "clusters": [
+      {
+        "cluster": 1,
+        "start": "2026-06-04",
+        "end": "2026-08-17",
+        "events": 49,
+        "net_ev": -0.017664914444404555
+      }
+    ]
+  },
+  "gate": {
+    "events_min": 20,
+    "net_ev_gt": 0,
+    "PF_gt": 1,
+    "event_bootstrap90_lower_gt": 0,
+    "independent_clusters_min": 5,
+    "cluster_bootstrap90_lower_gt": 0
+  },
+  "interpretation": "This is a pristine confirmatory check of the frozen exploratory rule. If sample size or independent volatility episodes are insufficient, the rule remains research-only even when point EV is positive."
+}
